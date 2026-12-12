@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>入画 · Impasto — 3D 笔触美术馆</title>
+    <meta
+      name="description"
+      content="穿行于十五幅世界名画。由代码、立体笔触与光影重新构成的在线美术馆。"
+    />
+    <link rel="icon" href="./seal.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="preload"
+      href="./plates/night-wide.webp"
+      as="image"
+      media="(min-width: 701px)"
+    />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" />
+        </symbol>
+        <symbol id="upRight" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </symbol>
+        <symbol id="guide" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="m16.5 7.5-3 6-6 3 3-6z" />
+        </symbol>
+        <symbol id="about" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.4" />
+          <path d="M12 16v-5m0-3v-.2" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path d="m5 5 14 14M5 19 19 5" />
+        </symbol>
+        <symbol id="full" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+        </symbol>
+        <symbol id="home" viewBox="0 0 24 24">
+          <path d="M4 4v6h6M4.3 10a8 8 0 1 1 1.1 6.5" />
+        </symbol>
+        <symbol id="tiles" viewBox="0 0 24 24">
+          <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+        </symbol>
+        <symbol id="list" viewBox="0 0 24 24">
+          <path d="M3 5h18M3 12h18M3 19h18" />
+        </symbol>
+        <symbol id="eye" viewBox="0 0 24 24">
+          <path d="M2 12Q12-4 22 12 12 28 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="gallery" class="frame">
+      <header>
+        <a class="brand" href="./" aria-label="入画美术馆首页"
+          ><img src="seal.svg" width="44" height="44" alt="" /><b>入画</b
+          ><span>IMPASTO</span></a
+        >
+        <nav>
+          <button data-act="intro">关于展览</button><i></i
+          ><button data-act="help">
+            <svg><use href="#guide" /></svg>漫游指南
+          </button>
+        </nav>
+      </header>
+      <main>
+        <section id="hero" aria-label="精选漫游" aria-roledescription="轮播图">
+          <a id="feature" href="#night"
+            ><picture
+              ><source media="(max-width:700px)" srcset="plates/night.webp" />
+              <img alt="" fetchpriority="high" src="plates/night-wide.webp"
+            /></picture>
+            <div class="caption" aria-live="polite">
+              <div class="kicker"><span></span>3D 笔触美术馆</div>
+              <h1>星月夜</h1>
+              <p>文森特·梵高　·　1889</p>
+              <span class="entry"
+                >进入画中 <svg><use href="#upRight" /></svg
+              ></span></div
+          ></a>
+          <div id="slides">
+            <span class="number">01</span><i></i>05<button
+              class="circle"
+              data-act="prev"
+              aria-label="上一幅精选"
+            >
+              <svg class="reverse"><use href="#arrow" /></svg></button
+            ><button class="circle" data-act="next" aria-label="下一幅精选">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </section>
+        <section class="collection">
+          <div class="toolbar">
+            <h2>全部馆藏 <sup>15</sup></h2>
+            <div id="filters"></div>
+            <div id="views">
+              <button
+                data-act="tiles"
+                aria-label="网格视图"
+                aria-pressed="true"
+              >
+                <svg><use href="#tiles" /></svg></button
+              ><button
+                data-act="list"
+                aria-label="列表视图"
+                aria-pressed="false"
+              >
+                <svg><use href="#list" /></svg>
+              </button>
+            </div>
+          </div>
+          <div id="works"></div>
+        </section>
+      </main>
+      <footer>
+        <span>入画　/　IMPASTO</span><button data-act="top">回到顶部 ↑</button>
+      </footer>
+    </div>
+    <section hidden id="room" aria-label="3D 漫游">
+      <div id="stage"></div>
+      <div id="loading" role="status">正在铺开笔触…</div>
+      <div class="heads">
+        <button data-act="exit" class="pill">
+          <svg class="reverse"><use href="#arrow" /></svg>返回展馆
+        </button>
+        <div class="pill tools">
+          <button data-act="help" aria-label="漫游指南">
+            <svg><use href="#guide" /></svg></button
+          ><button data-act="reset" aria-label="复位视角 R">
+            <svg><use href="#home" /></svg></button
+          ><button data-act="full" aria-label="全屏 F">
+            <svg><use href="#full" /></svg></button
+          ><button data-act="hide" aria-label="隐藏界面 H">
+            <svg><use href="#eye" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="stick" aria-label="移动摇杆"><i></i></div>
+      <div id="lift">
+        <button data-act="rise" aria-label="升高">＋</button
+        ><button data-act="sink" aria-label="降低">−</button>
+      </div>
+      <div class="bottom">
+        <button data-act="info" class="artlabel">
+          <span><b></b><small></small></span><svg><use href="#about" /></svg>
+        </button>
+        <div class="tips">
+          拖动环视　 ·　滚轮前进 / 后退　 ·　W A S D 移动　 ·　Q E 升降
+        </div>
+        <div class="pager">
+          <button data-act="prior" class="circle" aria-label="上一幅">
+            <svg class="reverse"><use href="#arrow" /></svg></button
+          ><span></span
+          ><button data-act="after" class="circle" aria-label="下一幅">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </div>
+      <button id="restore" class="circle" data-act="hide" aria-label="显示界面">
+        <svg><use href="#eye" /></svg>
+      </button>
+    </section>
+    <dialog>
+      <div class="modal">
+        <button data-act="close" aria-label="关闭">
+          <svg><use href="#close" /></svg>
+        </button>
+        <div id="content"></div>
+      </div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
